@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento - Soul Beauty</title>
+<style>
+corps { police: Arial, sans-serif; arrière-plan: #fff; marge:0; remplissage:0; couleur:#1A1A1A;}
+.container{max-width:600px; margin:auto;padding:20px;}
+h1{font-size:32px;margin- bottom:5px;}
+.subtitle{font-size:14px; color:#555;margin-bottom:20px; }
+étiquette{font-weight:bold;}
+input,select,textarea{width: 100%;padding:10px;margin-top: 5px;margin-bottom:20px;border: 1px solid #ddd;border-radius:8px;font- size:14px;}
+bouton{largeur:100%;padding: 12px;arrière-plan:#000;couleur:# fff;bordure:aucune;rayon-bordure: 8px;taille-police:16px;curseur: pointeur;}
+bouton:survol{opacité:0.9;}
+.policies,.tips{background:# f9f9f9;padding:15px;border- radius:10px;margin-top:20px; font-size:14px;border:1px solid #eee;}
+footer{text-align:center;font- size:12px;margin-top:30px; color:#777;}
+</style>
+</head>
+<corps>
+<div class="container">
+<h1>Beauté de l'âme</h1>
+<p class="subtitle">Agenda pour votre attention • Oiapoque - AP</p>
+<form id="formAgenda">
+<label>Seu Nome</label>
+<input type="text" id="nome" placeholder="Nom complet" required />
+<label>WhatsApp</label>
+<input type="text" id="telefone" placeholder="(99) 9 9999-9999" required />
+<label>Service</label>
+<select id="servico">
+<option value="Fio a Fio Natural - R$150">Fio a Fio Natural — R$150</option>
+<option value="Volume Hybride - R$180">Volume Hybride — 180 R$</option>
+<option value="Volume Brasileiro - R$160">Volume Brasileiro — 160 R$</option>
+<option value="Volume Egípcio - R$160">Volume Egípcio — R$160</option>
+<option value="Fox Eyes - R$190">Volume Fox Eyes — R$190</option>
+<option value="Rehaussement de cils + Teinture - 120 R$">Rehaussement de cils + Teinture — 120 R$</option>
+<option value="Tufos de Seda - R$60">Tufos de Seda — 60 R$</option>
+<option value="Designer de Sobrancelhas - R$30">Designer — R$30</option>
+<option value="Designer + Henné - 50 R$">Designer + Henné — 50 R$</option>
+<option value="Designer + Tintura - R$50">Designer + Tintura — R$50</option>
+<option value="Lamination des sourcils - 125 R$">Lamination des sourcils — 125 R$</option>
+</select>
+<label>Données</label>
+<input type="date" id="data" required />
+<label>Horário</label>
+<select id="hora" required>
+<option value="">Sélectionnez</option>
+<option>09:00</option>
+<option>10:30</option>
+<option>12:00</option>
+<option>14:00</option>
+<option>15:30</option>
+<option>17:00</option>
+</select>
+<label>Observações</label>
+<textarea id="obs" rows="3" placeholder="Alergies, préférences, etc."></textarea>
+<label><input type="checkbox" id="politica" obligatoire /> Aceito as políticas de atendimento</label>
+<button type="submit">Agendar via WhatsApp</button>
+</form>
+<div class="policies"><strong> Politiques :</strong><ul><li> Annulation gratuite jusqu'à 12 heures avant.</li><li>Après 15 min, vous pouvez avoir besoin d'un réagenda.</li><li>Chegar com os olhos limpos para extension de cílios.</li></ul></div>
+<div class="tips"><strong>Dicas Pré-Atendimento:</strong><ul>< li>Evite maquiagem no dia.</li><li>Traga óculos de grau, se usar.</li><li>Ne dormez pas de bruços após colocar cílios.</li></ul></div>
+<footer>© 2025 Soul Beauty — Oiapoque, AP</footer>
+</div>
+<script>
+document.getElementById(" formAgenda").addEventListener( "submit", function(e){
+ e.prévenirDefault();
+ const nom = document.getElementById(" nom").value;
+ const telefone=document. getElementById("téléphone"). valeur;
+ const servico=document. getElementById("servico"). valeur;
+ const data=document.getElementById(" data").value;
+ const hora=document.getElementById(" hora").value;
+ const obs=document.getElementById(" obs").value;
+ const numeroWhatsApp="5596991250044" ;
+ const texto=`Olá Soul Beauty ! Quel ordre du jour :%0A%0AServiço : ${servico}%0ANome : ${nome}%0AWhatsApp : ${telefone}%0AData : ${data}%0AHora : ${hora}%0AObservações : ${obs}` ;
+ const url=` https://wa.me/${ numeroWhatsApp}?text=${texto}` ;
+ fenêtre.ouvrir(url,"_blank");
+});
+</script>
+</body>
+</html>
